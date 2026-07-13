@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chief of Staff — Opt-In Step</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.5rem; }
+  .updated { color: #666; font-size: 0.9rem; }
+  a { color: #0b5fff; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; border-radius: 6px; padding: 1rem;
+        overflow-x: auto; font-size: 0.9rem; }
+  .caption { color: #444; font-size: 0.9rem; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #777; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111; color: #eee; }
+    .updated { color: #999; }
+    a { color: #6ea8ff; }
+    pre { background: #1c1c1c; border-color: #333; color: #ddd; }
+    .caption { color: #bbb; }
+    footer { color: #999; }
+  }
+</style>
+</head>
+<body>
+<h1>Opt-In Step (Screenshot)</h1>
+<p class="updated">Effective and last updated: July 13, 2026</p>
+
+<p>
+There is no public web form, checkbox, or keyword-based opt-in for this
+service &mdash; see <a href="index.html">what this is</a> and the
+<a href="terms.html">message flow</a> for why. The entire opt-in mechanism
+is one line in this private, single-user server's own configuration file,
+edited directly by the account owner (Drew Toppin), who is also the only
+possible recipient:
+</p>
+
+<pre>
+# /etc/cos/cos.env  (private server configuration file, not public)
+COS_SMS_ALLOWED_NUMBER=+1██████████
+</pre>
+
+<p class="caption">
+This one line is the entire opt-in step. The account owner is also the
+server's administrator, and enrolls his own verified mobile number by
+adding it to this private configuration file himself &mdash; the same way
+he configures every other setting on his own system. No third party ever
+sees, submits, or has access to this value. The service's own code
+enforces that only the number listed here can ever send or receive
+messages with it; every other number is rejected. The digits are masked
+here because this page is public, but the configuration key and mechanism
+shown are exactly what runs in production today.
+</p>
+
+<p>
+<a href="index.html">&larr; Back</a> &middot;
+<a href="privacy.html">Privacy Policy</a> &middot;
+<a href="terms.html">Terms &amp; SMS Message Flow</a>
+</p>
+</body>
+</html>
